@@ -7,23 +7,27 @@ import {
   ArrowRight,
   CheckCircle2,
 } from "lucide-react";
+import useAuth from "../hooks/useAuth";
+import { useNavigate } from "react-router";
 
 type SignupPageProps = {
   onSignupSuccess?: () => void;
   onGoToLogin?: () => void;
 };
 
-export default function SignupPage({
+export default function RegisterPage({
   onSignupSuccess,
   onGoToLogin,
 }: SignupPageProps) {
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [confirmPassword, setConfirmPassword] = React.useState("");
-  const [error, setError] = React.useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [showPassword, setShowPassword] = React.useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = React.useState(false);
+
+  const { handleRegister, handleSetRegisterError, registerError } = useAuth();
+  const navigate = useNavigate();
 
   // Password strength checker
   const getPasswordStrength = (pwd: string) => {
@@ -39,32 +43,29 @@ export default function SignupPage({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError(null);
+    handleSetRegisterError(null);
 
     if (!email.trim() || !password.trim() || !confirmPassword.trim()) {
-      setError("Please fill in all fields.");
+      handleSetRegisterError("Please fill in all fields.");
       return;
     }
     if (password !== confirmPassword) {
-      setError("Passwords do not match.");
+      handleSetRegisterError("Passwords do not match.");
       return;
     }
 
     try {
       setIsSubmitting(true);
+      const response = await handleRegister(email, password);
 
-      // TODO: call /api/auth/signup with email + password
-      // const res = await fetch("/api/auth/signup", { ... });
-      // if (!res.ok) handle error...
-      // onSignupSuccess?.();
-
-      console.log("Signup submitted:", { email, password });
-      await new Promise((r) => setTimeout(r, 600));
+      if (response.success) {
+        navigate("/login");
+      }
 
       onSignupSuccess?.();
     } catch (err) {
       console.error(err);
-      setError("Failed to create account. Please try again.");
+      handleSetRegisterError("Failed to create account. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -122,8 +123,9 @@ export default function SignupPage({
                     placeholder="you@cihanapps.dev"
                     value={email}
                     onChange={(e) => {
+                      registerError && handleSetRegisterError(null);
                       setEmail(e.target.value);
-                      setError(null);
+                      handleSetRegisterError(null);
                     }}
                   />
                 </div>
@@ -149,8 +151,9 @@ export default function SignupPage({
                     placeholder="Create a strong password"
                     value={password}
                     onChange={(e) => {
+                      registerError && handleSetRegisterError(null);
                       setPassword(e.target.value);
-                      setError(null);
+                      handleSetRegisterError(null);
                     }}
                   />
                   <button
@@ -207,8 +210,9 @@ export default function SignupPage({
                     placeholder="Re-enter your password"
                     value={confirmPassword}
                     onChange={(e) => {
+                      registerError && handleSetRegisterError(null);
                       setConfirmPassword(e.target.value);
-                      setError(null);
+                      handleSetRegisterError(null);
                     }}
                   />
                   <button
@@ -234,10 +238,10 @@ export default function SignupPage({
               </div>
 
               {/* Error Message */}
-              {error && (
+              {registerError && (
                 <div className="rounded-lg border border-red-500/60 bg-red-500/10 px-4 py-3 flex items-start gap-3">
                   <AlertCircle className="h-4 w-4 text-red-400 flex-shrink-0 mt-0.5" />
-                  <p className="text-sm text-red-200">{error}</p>
+                  <p className="text-sm text-red-200">{registerError}</p>
                 </div>
               )}
 
@@ -294,7 +298,7 @@ export default function SignupPage({
             {/* Login Link */}
             <button
               type="button"
-              onClick={onGoToLogin}
+              onClick={() => navigate("/login")}
               className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/50 hover:bg-slate-900 text-slate-300 hover:text-slate-100 text-sm font-medium px-4 py-2.5 transition-all hover:border-slate-600"
             >
               Sign in instead

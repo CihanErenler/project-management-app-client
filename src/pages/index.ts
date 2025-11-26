@@ -1,5 +1,5 @@
 import LoginPage from "./LoginPage";
-import SignupPage from "./SignupPage";
+import SignupPage from "./RegisterPage";
 import ProjectsListPage from "./ProjectsListPage";
 import ProjectRoadmapPage from "./ProjectRoadmapPage";
 import ProjectBoardPage from "./ProjectBoardPage";

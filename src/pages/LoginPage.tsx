@@ -1,53 +1,39 @@
 import React from "react";
 import { Logo, Button } from "../components";
 import { Mail, Lock, AlertCircle, ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router";
+import useAuth from "../hooks/useAuth";
+import { toast } from "sonner";
 
-type LoginPageProps = {
-  onLoginSuccess?: () => void;
-  onGoToSignup?: () => void;
-};
-
-export default function LoginPage({
-  onLoginSuccess,
-  onGoToSignup,
-}: LoginPageProps) {
+export default function LoginPage() {
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
-  const [error, setError] = React.useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [showPassword, setShowPassword] = React.useState(false);
 
+  const navigate = useNavigate();
+  const { handleLogin, handleSetLoginError, loginError } = useAuth();
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError(null);
+    handleSetLoginError(null);
 
     if (!email.trim() || !password.trim()) {
-      setError("Please enter both email and password.");
+      handleSetLoginError("Please enter both email and password.");
       return;
     }
 
     try {
       setIsSubmitting(true);
+      const response = await handleLogin(email, password);
 
-      // TODO: replace this with your real API call, e.g.:
-      //
-      // const res = await fetch("/api/auth/login", {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify({ email, password }),
-      // });
-      // if (!res.ok) { ... }
-      //
-      // If success:
-      // onLoginSuccess?.();
-
-      console.log("Login submitted:", { email, password });
-      await new Promise((r) => setTimeout(r, 600)); // fake delay
-
-      onLoginSuccess?.();
+      if (response.success) {
+        toast.success("Welcome back!");
+        navigate("/app");
+      }
     } catch (err) {
       console.error(err);
-      setError("Failed to log in. Please try again.");
+      handleSetLoginError("Failed to log in. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -106,7 +92,7 @@ export default function LoginPage({
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
-                      setError(null);
+                      handleSetLoginError(null);
                     }}
                   />
                 </div>
@@ -141,7 +127,7 @@ export default function LoginPage({
                     value={password}
                     onChange={(e) => {
                       setPassword(e.target.value);
-                      setError(null);
+                      handleSetLoginError(null);
                     }}
                   />
                   <button
@@ -155,10 +141,10 @@ export default function LoginPage({
               </div>
 
               {/* Error Message */}
-              {error && (
+              {loginError && (
                 <div className="rounded-lg border border-red-500/60 bg-red-500/10 px-4 py-3 flex items-start gap-3">
                   <AlertCircle className="h-4 w-4 text-red-400 flex-shrink-0 mt-0.5" />
-                  <p className="text-sm text-red-200">{error}</p>
+                  <p className="text-sm text-red-200">{loginError}</p>
                 </div>
               )}
 
@@ -217,7 +203,7 @@ export default function LoginPage({
             {/* Sign Up Link */}
             <button
               type="button"
-              onClick={onGoToSignup}
+              onClick={() => navigate("/register")}
               className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/50 hover:bg-slate-900 text-slate-300 hover:text-slate-100 text-sm font-medium px-4 py-2.5 transition-all hover:border-slate-600"
             >
               Create new account
