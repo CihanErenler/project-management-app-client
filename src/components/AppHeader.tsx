@@ -5,6 +5,7 @@ import { Logo } from "./index";
 import useClose from "../hooks/useClose";
 import NAV_BAR_ITEMS from "../constants/navBar";
 import useNavigationLink from "../hooks/useNavigationLink";
+import useAuth from "../hooks/useAuth";
 
 type Project = {
   id: number;
@@ -14,7 +15,6 @@ type Project = {
 type AppHeaderProps = {
   currentProject?: Project;
   projects?: Project[];
-  userEmail?: string;
   currentView?: "roadmap" | "backlog" | "board";
   onProjectChange?: (projectId: number) => void;
   onLogout?: () => void;
@@ -25,7 +25,6 @@ type AppHeaderProps = {
 export default function AppHeader({
   currentProject,
   projects = [],
-  userEmail = "you@cihanapps.dev",
   currentView = "roadmap",
   onProjectChange,
   onLogout,
@@ -35,6 +34,7 @@ export default function AppHeader({
   const [isProjectDropdownOpen, setIsProjectDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const location = useLocation();
+  const { handleLogout, user } = useAuth();
 
   const projectDropdownRef = useRef<HTMLDivElement>(null);
 
@@ -49,7 +49,7 @@ export default function AppHeader({
   };
 
   return (
-    <header className="border-b border-slate-900/80 bg-slate-950/95 backdrop-blur-xl">
+    <header className="border-b border-slate-900/80 bg-slate-950/95 backdrop-blur-xl z-[9]">
       <div className="container mx-auto px-4">
         {/* First Row: Logo, Project Switcher | User Info */}
         <div className="py-4 flex items-center justify-between">
@@ -84,7 +84,7 @@ export default function AppHeader({
 
                   {/* Dropdown */}
                   {isProjectDropdownOpen && projects.length > 0 && (
-                    <div className="absolute top-full left-0 mt-2 w-64 rounded-xl border border-slate-800/80 bg-slate-900/95 backdrop-blur-xl shadow-2xl shadow-slate-950/50 py-2 max-h-80 overflow-y-auto">
+                    <div className="absolute top-full left-0 mt-2 w-64 rounded-xl border border-slate-800/80 bg-slate-900/95 backdrop-blur-xl shadow-2xl shadow-slate-950/50 py-2 max-h-80 overflow-y-auto z-50">
                       <div className="px-3 py-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">
                         Switch Project
                       </div>
@@ -127,10 +127,10 @@ export default function AppHeader({
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-800/80 bg-slate-900/50 backdrop-blur-sm">
               <div className="w-2 h-2 rounded-full bg-emerald-400"></div>
-              <span className="text-xs text-slate-300">{userEmail}</span>
+              <span className="text-xs text-slate-300">{user?.email}</span>
             </div>
             <button
-              onClick={onLogout}
+              onClick={handleLogout}
               className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-700/80 hover:border-red-500/50 bg-slate-900/30 hover:bg-red-500/10 text-slate-300 hover:text-red-300 text-xs font-medium transition-all backdrop-blur-sm"
             >
               <LogOut className="w-3.5 h-3.5" />

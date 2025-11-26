@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { type ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 
 type DialogProps = {
   isOpen: boolean;
@@ -8,6 +8,22 @@ type DialogProps = {
 };
 
 const Dialog = ({ isOpen, onClose, children }: DialogProps) => {
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener("keydown", handleEscape);
+    }
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [isOpen, onClose]);
+
   return (
     <AnimatePresence>
       {isOpen && (

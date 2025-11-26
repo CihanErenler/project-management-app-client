@@ -22,11 +22,10 @@ const mockProject: Project = {
 
 const AppLayout = () => {
   return (
-    <div>
+    <div className="min-h-screen flex flex-col relative">
       <AppHeader
         currentProject={mockProject}
         projects={mockProjects}
-        userEmail="demo@cihanapps.dev"
         onProjectChange={(projectId) => {
           console.log("Switch to project:", projectId);
         }}
@@ -34,7 +33,9 @@ const AppLayout = () => {
           console.log("Logout");
         }}
       />
-      <Outlet />
+      <main className="flex-1 flex">
+        <Outlet />
+      </main>
     </div>
   );
 };

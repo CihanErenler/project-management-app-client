@@ -1,12 +1,16 @@
 import { createContext, useState } from "react";
 import { type UserType, type AuthContextType } from "./authTypes";
-import { loginUser, registerUser } from "./authService";
+import { checkAuth, loginUser, registerUser } from "./authService";
 import { toast } from "sonner";
 import type { AxiosError } from "axios";
-import { setLocalStorage } from "../../utils/localStorage";
+import {
+  setLocalStorage,
+  removeFromLocalStorage,
+} from "../../utils/localStorage";
 
 interface ErrorResponseType {
   message: string;
+  status?: string | number;
 }
 
 export const AuthContext = createContext<null | AuthContextType>(null);
@@ -49,7 +53,11 @@ const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
-  const handleLogout = () => {};
+  const handleLogout = () => {
+    removeFromLocalStorage("accessToken");
+    setUser(null);
+    toast.success("Logged out successfully!");
+  };
 
   const handleSetRegisterError = (message: string | null) => {
     setRegisterError(message);
@@ -57,6 +65,17 @@ const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const handleSetLoginError = (message: string | null) => {
     setLoginError(message);
+  };
+
+  const handleCheckAuth = async (token: string) => {
+    try {
+      const response = await checkAuth(token);
+      setUser(response.user);
+      return { success: true };
+    } catch (error) {
+      console.log(error);
+      return { success: false };
+    }
   };
 
   return (
@@ -70,6 +89,7 @@ const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         handleRegister,
         handleSetRegisterError,
         handleSetLoginError,
+        handleCheckAuth,
       }}
     >
       {children}

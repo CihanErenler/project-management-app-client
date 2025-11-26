@@ -3,20 +3,17 @@ export type UserType = {
   email: string;
 };
 
+export type SuccessType = {
+  success: boolean;
+};
+
 export interface AuthActionType {
-  handleLogin: (
-    email: string,
-    password: string
-  ) => Promise<{ success: boolean }>;
-  handleRegister: (
-    email: string,
-    password: string
-  ) => Promise<{
-    success: boolean;
-  }>;
+  handleLogin: (email: string, password: string) => Promise<SuccessType>;
+  handleRegister: (email: string, password: string) => Promise<SuccessType>;
   handleLogout: () => void;
   handleSetRegisterError: (message: string | null) => void;
   handleSetLoginError: (message: string | null) => void;
+  handleCheckAuth: (token: string) => Promise<SuccessType>;
 }
 
 export interface AuthContextType extends AuthActionType {

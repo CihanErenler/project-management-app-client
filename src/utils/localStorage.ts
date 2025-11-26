@@ -5,5 +5,9 @@ export const setLocalStorage = (key: string, value: any) => {
 
 export const getFromLocalStorage = (key: string) => {
   const value = localStorage.getItem(key);
-  return value || null;
+  return value ? JSON.parse(value) : null;
+};
+
+export const removeFromLocalStorage = (key: string) => {
+  localStorage.removeItem(key);
 };

@@ -7,13 +7,11 @@ import AuthProvider from "./store/auth/authContext.tsx";
 import { AppProvider } from "./store/app/appContext.tsx";
 
 createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <AuthProvider>
-      <AppProvider>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
-      </AppProvider>
-    </AuthProvider>
-  </StrictMode>
+  <AuthProvider>
+    <AppProvider>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </AppProvider>
+  </AuthProvider>
 );

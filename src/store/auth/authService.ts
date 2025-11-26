@@ -13,3 +13,8 @@ export const loginUser = async (email: string, password: string) => {
   const response = await axiosClient.post("/auth/login", { email, password });
   return response.data;
 };
+
+export const checkAuth = async (token: string) => {
+  const response = await axiosClient.post("/auth/check-auth", { token });
+  return response.data;
+};
