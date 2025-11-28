@@ -1,4 +1,5 @@
 const initialAppState = {
+  projects: [],
   selectedProject: null,
 };
 

@@ -68,7 +68,7 @@ const Logo = ({
 
       {/* Text */}
       {showFullName && (
-        <div className="flex flex-col leading-tight">
+        <div className="flex flex-col items-start">
           <span
             className={`${sizes.title} font-semibold text-lg text-slate-50 group-hover:text-sky-400 transition-colors`}
           >

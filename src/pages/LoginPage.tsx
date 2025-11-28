@@ -87,7 +87,7 @@ export default function LoginPage() {
                     id="email"
                     type="email"
                     autoComplete="email"
-                    className="w-full rounded-lg bg-slate-950/80 border border-slate-700/80 pl-10 pr-3 py-2.5 text-sm text-slate-50 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500 transition-all"
+                    className="w-full rounded-lg bg-slate-950/80 border border-slate-700/80 pl-10 pr-3 py-2.5 text-sm text-slate-50 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500 transition-all [&:-webkit-autofill]:bg-slate-950 [&:-webkit-autofill]:text-slate-50 [&:-webkit-autofill]:[-webkit-text-fill-color:rgb(248_250_252)] [&:-webkit-autofill]:[-webkit-box-shadow:0_0_0_100px_rgb(2_6_23)_inset]"
                     placeholder="you@cihanapps.dev"
                     value={email}
                     onChange={(e) => {
@@ -122,7 +122,7 @@ export default function LoginPage() {
                     id="password"
                     type={showPassword ? "text" : "password"}
                     autoComplete="current-password"
-                    className="w-full rounded-lg bg-slate-950/80 border border-slate-700/80 pl-10 pr-20 py-2.5 text-sm text-slate-50 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500 transition-all"
+                    className="w-full rounded-lg bg-slate-950/80 border border-slate-700/80 pl-10 pr-20 py-2.5 text-sm text-slate-50 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500 transition-all [&:-webkit-autofill]:bg-slate-950 [&:-webkit-autofill]:text-slate-50 [&:-webkit-autofill]:[-webkit-text-fill-color:rgb(248_250_252)] [&:-webkit-autofill]:[-webkit-box-shadow:0_0_0_100px_rgb(2_6_23)_inset]"
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => {
@@ -152,7 +152,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={!email.trim() || !password.trim() || isSubmitting}
-                className="group w-full inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-sky-500 to-sky-600 text-white text-sm font-semibold px-4 py-3 hover:from-sky-400 hover:to-sky-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-sky-500/30 hover:shadow-sky-500/40 hover:scale-[1.02] disabled:hover:scale-100"
+                className="group w-full inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-emerald-500 to-emerald-600 text-white text-sm font-semibold px-4 py-3 hover:from-sky-400 hover:to-sky-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-emerald-500/30 hover:shadow-sky-500/40 hover:scale-[1.02] disabled:hover:scale-100"
               >
                 {isSubmitting ? (
                   <>

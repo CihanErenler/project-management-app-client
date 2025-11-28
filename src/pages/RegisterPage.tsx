@@ -119,7 +119,7 @@ export default function RegisterPage({
                     id="email"
                     type="email"
                     autoComplete="email"
-                    className="w-full rounded-lg bg-slate-950/80 border border-slate-700/80 pl-10 pr-3 py-2.5 text-sm text-slate-50 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all"
+                    className="w-full rounded-lg bg-slate-950/80 border border-slate-700/80 pl-10 pr-3 py-2.5 text-sm text-slate-50 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all [&:-webkit-autofill]:bg-slate-950 [&:-webkit-autofill]:text-slate-50 [&:-webkit-autofill]:[-webkit-text-fill-color:rgb(248_250_252)] [&:-webkit-autofill]:[-webkit-box-shadow:0_0_0_100px_rgb(2_6_23)_inset]"
                     placeholder="you@cihanapps.dev"
                     value={email}
                     onChange={(e) => {
@@ -147,7 +147,7 @@ export default function RegisterPage({
                     id="password"
                     type={showPassword ? "text" : "password"}
                     autoComplete="new-password"
-                    className="w-full rounded-lg bg-slate-950/80 border border-slate-700/80 pl-10 pr-20 py-2.5 text-sm text-slate-50 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all"
+                    className="w-full rounded-lg bg-slate-950/80 border border-slate-700/80 pl-10 pr-20 py-2.5 text-sm text-slate-50 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all [&:-webkit-autofill]:bg-slate-950 [&:-webkit-autofill]:text-slate-50 [&:-webkit-autofill]:[-webkit-text-fill-color:rgb(248_250_252)] [&:-webkit-autofill]:[-webkit-box-shadow:0_0_0_100px_rgb(2_6_23)_inset]"
                     placeholder="Create a strong password"
                     value={password}
                     onChange={(e) => {
@@ -202,7 +202,7 @@ export default function RegisterPage({
                     id="confirmPassword"
                     type={showConfirmPassword ? "text" : "password"}
                     autoComplete="new-password"
-                    className={`w-full rounded-lg bg-slate-950/80 border pl-10 pr-20 py-2.5 text-sm text-slate-50 placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all ${
+                    className={`w-full rounded-lg bg-slate-950/80 border pl-10 pr-20 py-2.5 text-sm text-slate-50 placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all [&:-webkit-autofill]:bg-slate-950 [&:-webkit-autofill]:text-slate-50 [&:-webkit-autofill]:[-webkit-text-fill-color:rgb(248_250_252)] [&:-webkit-autofill]:[-webkit-box-shadow:0_0_0_100px_rgb(2_6_23)_inset] ${
                       confirmPassword && password !== confirmPassword
                         ? "border-red-500/50 focus:ring-red-500/50 focus:border-red-500"
                         : "border-slate-700/80 focus:ring-emerald-500/50 focus:border-emerald-500"

@@ -20,4 +20,5 @@ export interface AuthContextType extends AuthActionType {
   user: UserType | null;
   registerError: string | null;
   loginError: string | null;
+  token: string | null;
 }

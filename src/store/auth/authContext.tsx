@@ -71,6 +71,7 @@ const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     try {
       const response = await checkAuth(token);
       setUser(response.user);
+      setToken(token);
       return { success: true };
     } catch (error) {
       console.log(error);
@@ -81,6 +82,7 @@ const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   return (
     <AuthContext.Provider
       value={{
+        token,
         user,
         registerError,
         loginError,

@@ -41,7 +41,7 @@ const Dialog = ({ isOpen, onClose, children }: DialogProps) => {
             exit={{ scale: 0.95, opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-slate-900 border border-slate-800/80 rounded-xl shadow-2xl shadow-slate-950/50 min-w-[320px] max-w-[500px] w-full"
+            className="bg-slate-900 border border-slate-800/80 rounded-xl shadow-2xl shadow-slate-950/50 min-w-[320px] max-w-3xl w-full"
           >
             {children}
           </motion.div>

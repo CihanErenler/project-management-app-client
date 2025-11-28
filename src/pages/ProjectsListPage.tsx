@@ -1,15 +1,9 @@
-import { useState } from "react";
-import { Plus, Archive, Sparkles, FolderOpen } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Plus, Archive, Sparkles, FolderOpen, Loader2 } from "lucide-react";
 import Page from "../components/Page";
 import CreateProjectDialog from "../components/dialog/CreateProjectDialog";
-
-type Project = {
-  id: number;
-  name: string;
-  description?: string;
-  status?: "active" | "archived";
-  key: string;
-};
+import useApp from "../hooks/useApp";
+import useAuth from "../hooks/useAuth";
 
 type ProjectsListPageProps = {
   onOpenProject?: (projectId: number, view?: "roadmap" | "board") => void;
@@ -18,23 +12,26 @@ type ProjectsListPageProps = {
 export default function ProjectsListPage({
   onOpenProject,
 }: ProjectsListPageProps) {
-  const [projects, setProjects] = useState<Project[]>([]);
+  const { projects, appActions } = useApp();
+  const { user, token } = useAuth();
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const handleCreateProject = (projectData: {
-    name: string;
-    description: string;
-    key: string;
-  }) => {
-    const newProject: Project = {
-      id: Date.now(),
-      name: projectData.name,
-      description: projectData.description,
-      key: projectData.key,
-      status: "active",
-    };
-    setProjects([...projects, newProject]);
+  const handleProjectClick = async (projectId: string) => {
+    const result = await appActions.
   };
+
+  useEffect(() => {
+    const fetchProjects = async () => {
+      if (token) {
+        setIsLoading(true);
+        await appActions.handleGetProjects(token);
+        setIsLoading(false);
+      }
+    };
+
+    fetchProjects();
+  }, [token]);
 
   return (
     <Page>
@@ -45,7 +42,14 @@ export default function ProjectsListPage({
       </div>
 
       <div className="container mx-auto px-4 py-6 md:py-8">
-        {projects.length > 0 ? (
+        {isLoading ? (
+          <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
+            <div className="text-center">
+              <Loader2 className="w-8 h-8 text-sky-400 animate-spin mx-auto mb-4" />
+              <p className="text-sm text-slate-400">Loading projects...</p>
+            </div>
+          </div>
+        ) : projects.length > 0 ? (
           <>
             {/* Projects section header */}
             <div className="flex items-center justify-between mb-6">
@@ -72,6 +76,7 @@ export default function ProjectsListPage({
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {projects.map((project) => (
                 <div
+                  onClick={() => handleProjectClick(project.id.toString())}
                   key={project.id}
                   className="group relative overflow-hidden rounded-2xl border border-slate-800/80 bg-gradient-to-br from-slate-900/80 to-slate-950/80 hover:border-sky-500/60 transition-all shadow-xl shadow-slate-950/50 hover:shadow-sky-500/10"
                 >
@@ -82,9 +87,9 @@ export default function ProjectsListPage({
                     {/* Project icon and status */}
                     <div className="flex items-start justify-between mb-4">
                       <div className="inline-flex items-center justify-center h-11 w-11 rounded-xl bg-gradient-to-br from-sky-500/20 to-sky-600/20 border border-sky-500/40 text-sky-300 text-base font-bold shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
-                        {project.name.charAt(0).toUpperCase()}
+                        {project.title.charAt(0).toUpperCase()}
                       </div>
-                      {project.status === "archived" ? (
+                      {!project.isActive ? (
                         <span className="inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full bg-slate-900/80 border border-slate-700 text-slate-400 font-medium">
                           <Archive className="w-3 h-3" />
                           Archived
@@ -103,7 +108,7 @@ export default function ProjectsListPage({
                     {/* Project info */}
                     <div className="mb-4">
                       <h3 className="text-base font-semibold text-slate-50 mb-1.5 group-hover:text-sky-400 transition-colors">
-                        {project.name}
+                        {project.title}
                       </h3>
                       {project.description && (
                         <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
@@ -171,7 +176,6 @@ export default function ProjectsListPage({
       <CreateProjectDialog
         isOpen={isCreateDialogOpen}
         onClose={() => setIsCreateDialogOpen(false)}
-        onSubmit={handleCreateProject}
       />
     </Page>
   );
